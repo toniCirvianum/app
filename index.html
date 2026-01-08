@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOFC - Institut Cirviànum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 flex flex-col h-screen">
+
+    <header class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="https://agora.xtec.cat/ins-cirvianum/wp-content/uploads/usu1160/2017/09/Logo-Cirvianum.png"
+                alt="Logo" class="h-10 bg-white p-1 rounded">
+            <h1 class="font-bold text-lg uppercase tracking-wider">NOFC 2026</h1>
+        </div>
+        <div class="flex gap-2">
+            <input type="text" id="inputCerca" placeholder="Cerca: mòbil, faltes..."
+                class="p-2 rounded text-black w-48 md:w-80">
+            <button onclick="executarCerca()" class="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded transition">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <nav class="w-1/4 bg-white border-r overflow-y-auto p-4 hidden md:block">
+            <h2 class="text-xs font-bold text-gray-400 mb-4 uppercase tracking-widest border-b pb-2">Índex Oficial NOFC
+            </h2>
+            <ul class="space-y-1">
+                <li><button onclick="carregarTitol('titol1')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        1. Presentació</button></li>
+                <li><button onclick="carregarTitol('titol2')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        2. Projecte Educatiu (PEC)</button></li>
+                <li><button onclick="carregarTitol('titol3')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        3. Estructura Organitzativa</button></li>
+                <li><button onclick="carregarTitol('titol4')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        4. Gestió del Centre</button></li>
+                <li><button onclick="carregarTitol('titol5')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-red-700">Títol
+                        5. Convivència i Disciplina</button></li>
+                <li><button onclick="carregarTitol('titol6')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        6. Comunitat Educativa</button></li>
+                <li><button onclick="carregarTitol('titol7')"
+                        class="w-full text-left p-2 hover:bg-blue-50 rounded text-sm font-semibold text-blue-900">Títol
+                        7. Funcionament Diari</button></li>
+
+                <div class="mt-4 pt-4 border-t">
+                    <h2 class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-widest">Annexos</h2>
+                    <li><button onclick="carregarTitol('annex1')"
+                            class="w-full text-left p-2 hover:bg-gray-100 rounded text-xs">Annex 1. Carta Compromís
+                            Educatiu</button></li>
+                    <li><button onclick="carregarTitol('annex2')"
+                            class="w-full text-left p-2 hover:bg-red-50 rounded text-xs font-bold text-red-600 italic">Annex
+                            2. Ús de Dispositius Mòbils</button></li>
+                    <li><button onclick="carregarTitol('annex3')"
+                            class="w-full text-left p-2 hover:bg-gray-100 rounded text-xs">Annex 3. Autorització
+                            Sortides</button></li>
+                    <li><button onclick="carregarTitol('annex4')"
+                            class="w-full text-left p-2 hover:bg-gray-100 rounded text-xs">Annex 4. Renúncia Oral
+                            TR</button></li>
+                </div>
+            </ul>
+        </nav>
+
+        <main id="visor" class="flex-1 bg-white p-6 md:p-12 overflow-y-auto">
+            <div class="text-center mt-20">
+                <i class="fa fa-book-open text-6xl text-gray-200 mb-4"></i>
+                <h2 class="text-2xl text-gray-400 font-light">Selecciona un apartat per consultar les NOFC</h2>
+            </div>
+        </main>
+    </div>
+
+    <div id="chat-container"
+        class="fixed bottom-4 right-4 w-80 md:w-96 shadow-2xl rounded-t-xl border border-gray-200 bg-white">
+        <div class="bg-blue-800 text-white p-3 flex justify-between items-center rounded-t-xl">
+            <span class="text-sm font-bold"><i class="fa fa-robot mr-2"></i> Assistent Gemini</span>
+            <button onclick="toggleChat()" class="text-xs hover:text-gray-300">Minimitzar</button>
+        </div>
+        <div id="historial-xat" class="h-60 p-3 overflow-y-auto text-sm bg-gray-50 flex flex-col gap-2"></div>
+        <div class="p-2 border-t flex gap-2">
+            <input type="text" id="preguntaIA" placeholder="Pregunta..." class="flex-1 border p-2 rounded text-sm">
+            <button onclick="preguntarGemini()" class="bg-blue-700 text-white px-3 py-1 rounded text-sm">Envia</button>
+        </div>
+    </div>
+
+    <script src="cerca.js"></script>
+    <script src="ia.js"></script>
+    <script>
+        async function carregarTitol(nom) {
+            try {
+                const r = await fetch(`continguts/${nom}.html`);
+                const html = await r.text();
+                document.getElementById('visor').innerHTML = html;
+            } catch (e) { console.error("Error carregant fitxer"); }
+        }
+        function toggleChat() {
+            const h = document.getElementById('historial-xat');
+            h.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>
